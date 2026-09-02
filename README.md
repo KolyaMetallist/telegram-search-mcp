@@ -1,7 +1,7 @@
 # 🔍 telegram-search-mcp
 
 [![MCP](https://badge.mcpx.dev?type=server)](https://modelcontextprotocol.io)
-[![PyPI version](https://img.shields.io/pypi/v/telegram-search-mcp.svg?style=flat-square)](https://pypi.org/project/telegram-search-mcp/)
+[![Version](https://img.shields.io/github/v/release/KolyaMetallist/telegram-search-mcp?style=flat-square&label=version)](https://github.com/KolyaMetallist/telegram-search-mcp/releases)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg?style=flat-square)](https://www.python.org/)
 [![Tests](https://img.shields.io/github/actions/workflow/status/KolyaMetallist/telegram-search-mcp/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/KolyaMetallist/telegram-search-mcp/actions)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg?style=flat-square)](LICENSE)
