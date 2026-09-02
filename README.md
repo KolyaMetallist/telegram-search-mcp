@@ -5,8 +5,8 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg?style=flat-square)](https://www.python.org/)
 [![Tests](https://img.shields.io/github/actions/workflow/status/KolyaMetallist/telegram-search-mcp/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/KolyaMetallist/telegram-search-mcp/actions)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg?style=flat-square)](LICENSE)
-[![Telethon](https://img.shields.io/badge/telethon-1.36%2B-blue.svg?style=flat-square)](https://github.com/LonamiWebs/Telethon)
-[![MCP](https://img.shields.io/badge/mcp-1.x-purple.svg?style=flat-square)](https://modelcontextprotocol.io)
+[![Telethon](https://img.shields.io/pypi/v/telethon?label=telethon&style=flat-square&color=blue)](https://pypi.org/project/telethon/)
+[![MCP](https://img.shields.io/pypi/v/mcp?label=mcp&style=flat-square&color=purple)](https://pypi.org/project/mcp/)
 [![Last commit](https://img.shields.io/github/last-commit/KolyaMetallist/telegram-search-mcp?style=flat-square)](https://github.com/KolyaMetallist/telegram-search-mcp/commits/main)
 [![Stars](https://img.shields.io/github/stars/KolyaMetallist/telegram-search-mcp?style=social)](https://github.com/KolyaMetallist/telegram-search-mcp)
 
