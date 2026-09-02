@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-search-mcp"
+version = "0.1.0"
+description = "MCP server for searching Telegram messages and extracting document content"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+keywords = ["telegram", "mcp", "search", "telethon"]
+dependencies = [
+    "mcp[cli]>=1.0,<2",
+    "telethon>=1.36",
+]
+
+[project.optional-dependencies]
+pdf  = ["pdfplumber>=0.11"]
+all  = ["pdfplumber>=0.11"]
+dev  = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths    = ["tests"]
+
+[project.scripts]
+telegram-search-mcp = "telegram_search_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

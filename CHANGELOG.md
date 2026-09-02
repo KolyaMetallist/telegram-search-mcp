@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-09-02
+
+### Added
+- `search_messages` — keyword search inside any Telegram chat or channel
+- `get_messages` — fetch recent messages from a chat
+- `search_dialogs` — find chats, channels, groups by name
+- `get_message_document` — download and extract text from attached documents (PDF, TXT, MD, CSV)
+- `has_document` field on every message result for easy document detection
+- `AuthManager` — standalone Telegram login via Telethon, no external `mcp-telegram` package required
+- `ClientFactory` — Factory Method pattern for `TelegramClient` creation
+- `DocumentExtractor` ABC with `PDFExtractor` (pdfplumber → pypdf fallback) and `PlainTextExtractor`
+- `ExtractorRegistry` — Registry + Factory Method for automatic extractor selection by MIME type / extension
+- `ToolSet` ABC — Template Method pattern for MCP tool registration
+- SSE and stdio transport modes
+- `install.sh` — auto-detects uv, falls back to pip/venv
+- `src/` layout with `pyproject.toml` and optional `[pdf]` extras
+- 52 unit tests (pytest + pytest-asyncio), zero network calls
+- Graceful shutdown on SIGINT (Ctrl+C) and SIGTERM
+
+[Unreleased]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/KolyaMetallist/telegram-search-mcp/releases/tag/v0.1.0

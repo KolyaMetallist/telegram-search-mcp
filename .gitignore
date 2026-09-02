@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Secrets & session
+.env
+.env.*
+*.session
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Editor / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/
