@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import logging
-import os
 import signal
 import sys
 
@@ -49,7 +48,7 @@ def main() -> None:
 
     try:
         if args.sse or args.port != 8000:
-            os.environ["PORT"] = str(args.port)
+            server.settings.port = args.port
             server.run(transport="sse")
         else:
             server.run(transport="stdio")

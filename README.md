@@ -132,6 +132,10 @@ python -m telegram_search_mcp
 ```bash
 python main.py --sse              # port 8000
 python main.py --sse --port 9000  # custom port
+
+# or, one command that also activates the venv for you:
+./run_sse.sh
+./run_sse.sh --port 9000
 ```
 
 Stop with **Ctrl+C** — the server shuts down cleanly (SIGINT and SIGTERM both handled).
@@ -159,24 +163,32 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 }
 ```
 
-### Codemie — command mode
+### Codemie — command mode (stdio, recommended)
+
+The host spawns `main.py` itself as a subprocess and talks to it over stdin/stdout — no manual start, no port, no terminal to keep open.
 
 ```json
 {
-  "command": "/path/to/.venv/bin/python",
+  "command": "/path/to/telegram-search-mcp/.venv/bin/python",
   "args": ["/path/to/telegram-search-mcp/main.py"]
 }
 ```
 
-Add `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` via the "Add Environment Variables" section.
+Replace `/path/to/telegram-search-mcp` with your actual clone path (run `pwd` inside the repo to get it). Add `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` via the host's "Add Environment Variables" section — do not use a `.env` file, this project reads them straight from the process environment.
 
-### Codemie — SSE / URL mode
+> [!TIP]
+> Point `command` at the **venv's** Python binary (`.venv/bin/python`), not the system `python3` — otherwise the host process won't see `telethon`/`mcp` installed in the venv.
 
-Start the server first, then set MCP-Connect URL to `http://localhost:8000/sse`.
+### Codemie — SSE / URL mode (fallback)
+
+For hosts that only accept a URL instead of spawning a process. Start the server with one command:
 
 ```bash
-python main.py --sse --port 8000
+./run_sse.sh              # port 8000
+./run_sse.sh --port 9000  # custom port
 ```
+
+`run_sse.sh` activates `.venv` and runs `main.py --sse` for you — no manual `source .venv/bin/activate` step needed. Then set MCP-Connect URL to `http://localhost:8000/sse` (or your custom port).
 
 ---
 

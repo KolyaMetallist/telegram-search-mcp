@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `--port` flag was silently ignored in SSE mode — FastMCP reads its port from `settings.port` (or the `FASTMCP_PORT` env var), not the `PORT` env var we were setting. Now set directly via `server.settings.port`.
+
+### Added
+- `run_sse.sh` — one-command SSE launcher that activates `.venv` and runs `main.py --sse` for you
+
+### Documentation
+- README: documented the stdio "command mode" MCP host config (host spawns `main.py` directly, no manual start needed) alongside the existing SSE fallback
+
 ## [0.1.0] - 2026-09-02
 
 ### Added
