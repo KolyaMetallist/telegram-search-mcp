@@ -12,9 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `run_sse.sh` — one-command SSE launcher that activates `.venv` and runs `main.py --sse` for you
+- `run_stdio.sh` — symmetric one-path launcher for stdio mode; `exec`s directly into `.venv/bin/python main.py` so MCP host configs need only a `command`, no `args`
 
 ### Documentation
-- README: documented the stdio "command mode" MCP host config (host spawns `main.py` directly, no manual start needed) alongside the existing SSE fallback
+- README: documented the stdio "command mode" MCP host config — `run_stdio.sh` as the primary option (single path, no `args`), direct venv-python + `main.py` paths kept as a fallback — alongside the existing SSE path
 
 ## [0.1.0] - 2026-09-02
 

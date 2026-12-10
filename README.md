@@ -165,7 +165,19 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
 ### Codemie — command mode (stdio, recommended)
 
-The host spawns `main.py` itself as a subprocess and talks to it over stdin/stdout — no manual start, no port, no terminal to keep open.
+The host spawns a process itself and talks to it over stdin/stdout — no manual start, no port, no terminal to keep open.
+
+**Option A — `run_stdio.sh` (simplest: one path, no Args needed):**
+
+```json
+{
+  "command": "/path/to/telegram-search-mcp/run_stdio.sh"
+}
+```
+
+`run_stdio.sh` resolves its own directory and `exec`s straight into `.venv/bin/python main.py` — the shell process is replaced by Python (not left running as a wrapper), so stdin/stdout/signals pass straight from the host to the server.
+
+**Option B — direct paths (if your `.venv` doesn't live next to the script):**
 
 ```json
 {
@@ -174,10 +186,10 @@ The host spawns `main.py` itself as a subprocess and talks to it over stdin/stdo
 }
 ```
 
-Replace `/path/to/telegram-search-mcp` with your actual clone path (run `pwd` inside the repo to get it). Add `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` via the host's "Add Environment Variables" section — do not use a `.env` file, this project reads them straight from the process environment.
+Replace `/path/to/telegram-search-mcp` with your actual clone path (run `pwd` inside the repo to get it). Either way, add `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` via the host's "Add Environment Variables" section — do not use a `.env` file, this project reads them straight from the process environment.
 
 > [!TIP]
-> Point `command` at the **venv's** Python binary (`.venv/bin/python`), not the system `python3` — otherwise the host process won't see `telethon`/`mcp` installed in the venv.
+> If using Option B, point `command` at the **venv's** Python binary (`.venv/bin/python`), not the system `python3` — otherwise the host process won't see `telethon`/`mcp` installed in the venv. `run_stdio.sh` handles this for you automatically.
 
 ### Codemie — SSE / URL mode (fallback)
 
