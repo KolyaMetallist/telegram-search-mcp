@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-19
+
 ### Fixed
 - `--port` flag was silently ignored in SSE mode — FastMCP reads its port from `settings.port` (or the `FASTMCP_PORT` env var), not the `PORT` env var we were setting. Now set directly via `server.settings.port`.
 
@@ -16,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 - README: documented the stdio "command mode" MCP host config — `run_stdio.sh` as the primary option (single path, no `args`), direct venv-python + `main.py` paths kept as a fallback — alongside the existing SSE path
+- README: added `uv` and `pytest` version badges; added `requirements-dev.txt`
 
 ## [0.1.0] - 2026-09-02
 
@@ -36,5 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 52 unit tests (pytest + pytest-asyncio), zero network calls
 - Graceful shutdown on SIGINT (Ctrl+C) and SIGTERM
 
-[Unreleased]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/KolyaMetallist/telegram-search-mcp/releases/tag/v0.1.0
