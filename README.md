@@ -144,7 +144,7 @@ Stop with **Ctrl+C** — the server shuts down cleanly (SIGINT and SIGTERM both 
 
 ## 🔌 MCP Client Configuration
 
-### Claude Desktop
+### 🖥️ Claude Desktop
 
 Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
@@ -163,7 +163,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 }
 ```
 
-### Codemie — command mode (stdio, recommended)
+### ⌨️ Codemie — command mode (stdio, recommended)
 
 The host spawns a process itself and talks to it over stdin/stdout — no manual start, no port, no terminal to keep open.
 
