@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract release notes from CHANGELOG.md
+        id: changelog
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'EOF'
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          version = tag.lstrip("v")
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+
+          header_re = re.compile(rf"^## \[{re.escape(version)}\](?:\s*-.*)?$")
+          lines = text.splitlines()
+
+          collecting = False
+          notes = []
+          for line in lines:
+              if not collecting:
+                  if header_re.match(line):
+                      collecting = True
+                  continue
+              if line.startswith("## [") or re.match(r"^\[[^\]]+\]:\s", line):
+                  break
+              notes.append(line)
+
+          content = "\n".join(notes).strip()
+          if content:
+              Path("RELEASE_NOTES.md").write_text(content + "\n", encoding="utf-8")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("has_notes=true\n")
+          else:
+              print(f"::warning::No CHANGELOG.md entry found for version {version}")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("has_notes=false\n")
+          EOF
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          HAS_NOTES: ${{ steps.changelog.outputs.has_notes }}
+        run: |
+          if [ "$HAS_NOTES" = "true" ]; then
+            gh release create "$TAG" --title "$TAG" --notes-file RELEASE_NOTES.md
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes
+          fi
