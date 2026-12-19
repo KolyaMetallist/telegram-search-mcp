@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-19
+
+### Added
+- `.github/workflows/release.yml` — automatically creates a GitHub Release on `v*` tag push using notes extracted from `CHANGELOG.md` (with `--generate-notes` fallback)
+- `.github/scripts/extract_changelog.py` — standalone helper script extracted from the release workflow with Google-style docstrings
+
 ## [0.1.2] - 2026-12-19
 
 ### Added
@@ -47,7 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 52 unit tests (pytest + pytest-asyncio), zero network calls
 - Graceful shutdown on SIGINT (Ctrl+C) and SIGTERM
 
-[Unreleased]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/KolyaMetallist/telegram-search-mcp/releases/tag/v0.1.0
