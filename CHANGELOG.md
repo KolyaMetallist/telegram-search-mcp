@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- README `mcp` badge pulled the latest version from PyPI (2.4.0), which is misleading — this project pins `mcp[cli]<2` because mcp 2.x renamed `FastMCP` to `MCPServer`. Badge is now a static `mcp 1.x` badge instead of a dynamic latest-version one. `telethon` and `pytest` badges stay dynamic since those have no upper bound.
+
+### Changed
+- Upgraded dev venv dependencies within existing constraints: `telethon` 1.44.0 → 1.46.0, `mcp` 1.29.1 → 1.30.0 (still `<2`), `pdfplumber` 0.11.10 → 0.11.11, `pytest` 9.1.1 → 9.2.0. All 52 tests pass.
+
+### Documentation
+- CLAUDE.md: documented *why* `mcp<2` is pinned (FastMCP → MCPServer rename in mcp 2.x breaks our imports) so the cap isn't lifted by accident
+
 ## [0.1.3] - 2026-12-19
 
 ### Added

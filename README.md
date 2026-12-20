@@ -6,7 +6,7 @@
 [![Tests](https://img.shields.io/github/actions/workflow/status/KolyaMetallist/telegram-search-mcp/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/KolyaMetallist/telegram-search-mcp/actions)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg?style=flat-square)](LICENSE)
 [![Telethon](https://img.shields.io/pypi/v/telethon?label=telethon&style=flat-square&color=blue)](https://pypi.org/project/telethon/)
-[![MCP](https://img.shields.io/pypi/v/mcp?label=mcp&style=flat-square&color=purple)](https://pypi.org/project/mcp/)
+[![MCP](https://img.shields.io/badge/mcp-1.x-purple.svg?style=flat-square)](https://pypi.org/project/mcp/)
 [![pytest](https://img.shields.io/pypi/v/pytest?label=pytest&style=flat-square&color=0a9edc)](https://pypi.org/project/pytest/)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json&style=flat-square)](https://github.com/astral-sh/uv)
 [![Last commit](https://img.shields.io/github/last-commit/KolyaMetallist/telegram-search-mcp?style=flat-square)](https://github.com/KolyaMetallist/telegram-search-mcp/commits/main)

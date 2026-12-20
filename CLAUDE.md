@@ -67,10 +67,17 @@ Stored at `~/.local/state/telegram-search-mcp/session.session` (SQLite). Overrid
 
 ## Dependencies
 
-Core: `mcp[cli]`, `telethon`
+Core: `mcp[cli]>=1.0,<2`, `telethon>=1.36`
 Optional: `pdfplumber` (recommended), `pypdf` (fallback)
 
 Install with PDF support: `pip install -e ".[pdf]"` or `uv pip install -e ".[pdf]"`
+
+**Why `mcp<2`:** mcp 2.x renamed `FastMCP` to `MCPServer` and changed its API
+(`from mcp.server.fastmcp import FastMCP` raises `ModuleNotFoundError` on 2.x).
+`server.py` and `tools/*.py` are written against the 1.x `FastMCP` API — don't
+lift this cap without migrating those imports first. `telethon` has no upper
+bound; upgrade it freely with `uv pip install -U telethon` and rerun the test
+suite.
 
 ## Git notes
 
