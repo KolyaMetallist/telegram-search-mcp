@@ -269,7 +269,7 @@ source .venv/bin/activate
 python -m pytest tests/ -v
 ```
 
-52 unit tests, zero network calls — all Telegram interactions are mocked.
+61 unit tests, zero network calls. `test_server.py` builds a real `MCPServer` and checks tool registration; everything else mocks Telegram/Telethon.
 
 ---
 

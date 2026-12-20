@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed the `_SuppressDiscoverWarning` log filter (`cli.py`) — it worked around mcp 1.x logging 31 Pydantic validation errors whenever a client (Codemie) sent a `server/discover` probe. mcp 2.x's server replies to unknown methods with a standard JSON-RPC `-32601 Method not found` error instead, so the noisy warnings — and the filter suppressing them — no longer occur. Verified live over a real SSE session.
 - Upgraded dependencies: `mcp` 1.29.1 → 2.4.0, `telethon` 1.44.0 → 1.46.0, `pdfplumber` 0.11.10 → 0.11.11, `pytest` 9.1.1 → 9.2.0.
 
+### Added
+- `tests/test_server.py` — builds a real `MCPServer` (not the `CaptureMCP` test double) via `build_server()` and asserts all 4 tools are registered, per code review feedback on the mcp 2.x migration PR
+- `tests/test_cli.py` — asserts `main()` calls `server.run()` with the right `transport`/`port` for stdio, `--sse`, and custom `--port` (with and without `--sse`), and that a `KeyboardInterrupt` from `run()` is caught cleanly
+
 ### Documentation
 - README `mcp` badge back to dynamic latest-from-PyPI (now accurate again, since we track mcp 2.x)
 - CLAUDE.md: documents the `FastMCP` → `MCPServer` import path, the `run()` port change, and the `server/discover` behavior change
