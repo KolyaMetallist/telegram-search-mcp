@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from telethon.tl.types import DocumentAttributeFilename
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from ..client import ClientFactory
 from ..extractors.registry import ExtractorRegistry
@@ -22,7 +22,7 @@ class DocumentTools(ToolSet):
         self._factory = factory
         self._registry = registry
 
-    def register(self, mcp: FastMCP) -> None:
+    def register(self, mcp: MCPServer) -> None:
         factory = self._factory
         registry = self._registry
 

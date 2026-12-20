@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .client import ClientFactory
 from .config import Config
@@ -10,9 +10,9 @@ from .tools.documents import DocumentTools
 from .tools.messages import MessageTools
 
 
-def build_server(config: Config) -> FastMCP:
+def build_server(config: Config) -> MCPServer:
     """Facade: wires all components together into a ready-to-run MCP server."""
-    mcp = FastMCP("Telegram Search MCP")
+    mcp = MCPServer("Telegram Search MCP")
     factory = ClientFactory(config)
     registry = ExtractorRegistry.default()
 

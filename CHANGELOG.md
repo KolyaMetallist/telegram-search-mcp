@@ -7,14 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-- README `mcp` badge pulled the latest version from PyPI (2.4.0), which is misleading — this project pins `mcp[cli]<2` because mcp 2.x renamed `FastMCP` to `MCPServer`. Badge is now a static `mcp 1.x` badge instead of a dynamic latest-version one. `telethon` and `pytest` badges stay dynamic since those have no upper bound.
-
 ### Changed
-- Upgraded dev venv dependencies within existing constraints: `telethon` 1.44.0 → 1.46.0, `mcp` 1.29.1 → 1.30.0 (still `<2`), `pdfplumber` 0.11.10 → 0.11.11, `pytest` 9.1.1 → 9.2.0. All 52 tests pass.
+- **Migrated to mcp 2.x** (`mcp[cli]>=2.0`, was `<2`). `mcp.server.fastmcp.FastMCP` → `mcp.server.mcpserver.MCPServer` in `server.py` and `tools/*.py`. SSE port now passed as `server.run(transport="sse", port=...)` instead of mutating `server.settings.port` (removed in 2.x). `@mcp.tool()` decorators and dict/list tool return values are unchanged between 1.x and 2.x, so `tools/*.py` business logic needed no changes beyond the import.
+- Removed the `_SuppressDiscoverWarning` log filter (`cli.py`) — it worked around mcp 1.x logging 31 Pydantic validation errors whenever a client (Codemie) sent a `server/discover` probe. mcp 2.x's server replies to unknown methods with a standard JSON-RPC `-32601 Method not found` error instead, so the noisy warnings — and the filter suppressing them — no longer occur. Verified live over a real SSE session.
+- Upgraded dependencies: `mcp` 1.29.1 → 2.4.0, `telethon` 1.44.0 → 1.46.0, `pdfplumber` 0.11.10 → 0.11.11, `pytest` 9.1.1 → 9.2.0.
 
 ### Documentation
-- CLAUDE.md: documented *why* `mcp<2` is pinned (FastMCP → MCPServer rename in mcp 2.x breaks our imports) so the cap isn't lifted by accident
+- README `mcp` badge back to dynamic latest-from-PyPI (now accurate again, since we track mcp 2.x)
+- CLAUDE.md: documents the `FastMCP` → `MCPServer` import path, the `run()` port change, and the `server/discover` behavior change
 
 ## [0.1.3] - 2026-12-19
 

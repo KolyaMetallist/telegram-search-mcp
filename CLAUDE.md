@@ -22,7 +22,7 @@ src/telegram_search_mcp/
   config.py          Config dataclass (frozen, from env)
   client.py          ClientFactory — Factory Method for TelegramClient
   auth.py            AuthManager.login() — async, handles 2FA
-  server.py          build_server() — wires all ToolSets onto FastMCP
+  server.py          build_server() — wires all ToolSets onto MCPServer
   cli.py             main() — argument parsing and dispatch
   __main__.py        python -m telegram_search_mcp entry point
 
@@ -67,17 +67,20 @@ Stored at `~/.local/state/telegram-search-mcp/session.session` (SQLite). Overrid
 
 ## Dependencies
 
-Core: `mcp[cli]>=1.0,<2`, `telethon>=1.36`
+Core: `mcp[cli]>=2.0`, `telethon>=1.36`
 Optional: `pdfplumber` (recommended), `pypdf` (fallback)
 
 Install with PDF support: `pip install -e ".[pdf]"` or `uv pip install -e ".[pdf]"`
 
-**Why `mcp<2`:** mcp 2.x renamed `FastMCP` to `MCPServer` and changed its API
-(`from mcp.server.fastmcp import FastMCP` raises `ModuleNotFoundError` on 2.x).
-`server.py` and `tools/*.py` are written against the 1.x `FastMCP` API — don't
-lift this cap without migrating those imports first. `telethon` has no upper
-bound; upgrade it freely with `uv pip install -U telethon` and rerun the test
-suite.
+**mcp 2.x note:** `server.py` and `tools/*.py` import `MCPServer` from
+`mcp.server.mcpserver` (not `FastMCP` from `mcp.server.fastmcp` — that path
+was removed in mcp 2.x). `@mcp.tool()` decorators and dict/list tool returns
+are unchanged from 1.x. SSE port is passed as `server.run(transport="sse",
+port=...)`, not `server.settings.port` (removed from the constructor/settings
+object in 2.x). mcp 2.x's server also replies to unknown methods like
+`server/discover` with a standard JSON-RPC `-32601` error instead of logging
+validation warnings — the `_SuppressDiscoverWarning` log filter that worked
+around the noisy 1.x behavior was removed as dead code.
 
 ## Git notes
 

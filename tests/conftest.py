@@ -12,7 +12,7 @@ from telethon.tl.types import DocumentAttributeFilename
 # ---------------------------------------------------------------------------
 
 class CaptureMCP:
-    """Duck-type substitute for FastMCP used in tool registration tests."""
+    """Duck-type substitute for MCPServer used in tool registration tests."""
 
     def __init__(self) -> None:
         self.tools: dict = {}

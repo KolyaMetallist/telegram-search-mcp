@@ -7,16 +7,8 @@ import signal
 import sys
 
 
-class _SuppressDiscoverWarning(logging.Filter):
-    """Codemie sends 'server/discover' which is not in MCP 1.x spec.
-    The mcp library logs 31 validation errors for each such request — suppress them."""
-    def filter(self, record: logging.LogRecord) -> bool:
-        return "Failed to validate request" not in record.getMessage()
-
-
 def main() -> None:
     logging.basicConfig(level=logging.WARNING)
-    logging.getLogger().addFilter(_SuppressDiscoverWarning())
 
     # SIGTERM (kill, terminal close, docker stop) → same clean shutdown as Ctrl+C.
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
@@ -48,8 +40,7 @@ def main() -> None:
 
     try:
         if args.sse or args.port != 8000:
-            server.settings.port = args.port
-            server.run(transport="sse")
+            server.run(transport="sse", port=args.port)
         else:
             server.run(transport="stdio")
     except KeyboardInterrupt:

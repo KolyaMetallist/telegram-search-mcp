@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from ..client import ClientFactory
 from .base import ToolSet
@@ -10,7 +10,7 @@ class DialogTools(ToolSet):
     def __init__(self, factory: ClientFactory) -> None:
         self._factory = factory
 
-    def register(self, mcp: FastMCP) -> None:
+    def register(self, mcp: MCPServer) -> None:
         factory = self._factory
 
         @mcp.tool()
