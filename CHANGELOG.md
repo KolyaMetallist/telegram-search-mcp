@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
 ### Changed
 - CI tests, automatic tags, and releases now use the shared workflows repository.
 - `requires-python` now declares the supported range as `>=3.10,<3.15`; shared CI tests every installable stable minor in that range.
@@ -76,7 +78,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 52 unit tests (pytest + pytest-asyncio), zero network calls
 - Graceful shutdown on SIGINT (Ctrl+C) and SIGTERM
 
-[Unreleased]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/KolyaMetallist/telegram-search-mcp/compare/v0.1.1...v0.1.2
