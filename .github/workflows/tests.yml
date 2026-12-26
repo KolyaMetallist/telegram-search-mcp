@@ -15,3 +15,4 @@ jobs:
     uses: KolyaMetallist/nabazhenov-ci-cd-workflows/.github/workflows/python-tests.yml@main
     with:
       project_type: pyproject
+      extras: pdf,dev

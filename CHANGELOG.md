@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - CI tests, automatic tags, and releases now use the shared workflows repository.
+- `requires-python` now declares the supported range as `>=3.10,<3.15`; shared CI tests every installable stable minor in that range.
 
 ## [0.2.0] - 2026-12-21
 
