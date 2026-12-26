@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- CI tests, automatic tags, and releases now use the shared workflows repository.
+
 ## [0.2.0] - 2026-12-21
 
 ### Changed
